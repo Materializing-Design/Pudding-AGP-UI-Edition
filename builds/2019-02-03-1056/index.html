@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Let's Play: Ancient Greek Punishment: UI Edition</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+
+  <link rel="stylesheet" type="text/css" href="css/jquery-ui-slider-pips.css" />
+
+  <!-- Include jQuery -->
+  <script src="js/libraries/jquery.min.js"></script>
+
+  <!-- Include jQuery UI -->
+  <link rel="stylesheet" href="css/jquery-ui.min.css">
+  <link rel="stylesheet" href="css/jquery-ui.theme.min.css">
+
+  <script src="js/libraries/jquery-ui.min.js"></script>
+
+  <!-- Include touch punch for jQuery -->
+  <script src="js/libraries/jquery.ui.touch-punch.min.js"></script>
+
+  <!-- Include slider pips for jQuery UI -->
+  <script src="js/libraries/jquery-ui-slider-pips.js"></script>
+
+  <!-- Howler for audio -->
+  <script src="js/libraries/howler.core.min.js"></script>
+
+  <!-- MathJax for mathematical notation -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
+
+  <!-- Include the script file -->
+  <script src="js/danaids.js"></script>
+  <script src="js/prometheus.js"></script>
+  <script src="js/zeno.js"></script>
+  <script src="js/sisyphus.js"></script>
+  <script src="js/tantalus.js"></script>
+  <script src="js/script.js"></script>
+
+</head>
+
+<!-- Icons -->
+
+<body>
+  <div id="wrapper">
+
+    <div id="apps">
+      <div id="sisyphus-app" class="app">
+        <div id="sisyphus-icon" class="icon">
+          <img src="assets/images/sisyphus-icon.png">
+        </div>
+        <div class="icon-label">Sisyphus</div>
+      </div>
+
+      <div id="danaids-app" class="app">
+        <div id="danaids-icon" class="icon">
+          <img src="assets/images/danaids-icon.png">
+        </div>
+        <div class="icon-label">Danaids</div>
+      </div>
+
+      <div id="tantalus-app" class="app">
+        <div id="tantalus-icon" class="icon">
+          <img src="assets/images/tantalus-icon.png">
+        </div>
+        <div class="icon-label">Tantalus</div>
+      </div>
+
+      <div id="prometheus-app" class="app">
+        <div id="prometheus-icon" class="icon">
+          <img src="assets/images/prometheus-icon.png">
+        </div>
+        <div class="icon-label">Prometheus</div>
+      </div>
+
+      <div id="zeno-app" class="app">
+        <div id="zeno-icon" class="icon">
+          <img src="assets/images/zeno-icon.png">
+        </div>
+        <div class="icon-label">Zeno</div>
+      </div>
+    </div>
+
+    <!-- Apps -->
+
+    <!-- Sisyphus -->
+
+    <div id="sisyphus-dialog" class="dialog" title="Sisyphus">
+      <div class="instruction">Set the slider to 10.</div>
+      <div id="sisyphus-slider-wrapper">
+        <div id="sisyphus-slider"></div>
+      </div>
+    </div>
+
+    <!-- Danaids -->
+
+    <div id="danaids-dialog" class="dialog" title="Danaids">
+      <div class="instruction">Fill the bath with water and then bathe.</div>
+      <fieldset id="danaids-radios">
+        <legend>Select a bath state: </legend>
+        <label for="radio-empty">Empty</label>
+        <input class="radio" type="radio" name="radio-danaids" id="radio-empty">
+        <label for="radio-half-full">Half-full</label>
+        <input class="radio" type="radio" name="radio-danaids" id="radio-half-full">
+        <label for="radio-full">Full</label>
+        <input class="radio" type="radio" name="radio-danaids" id="radio-full">
+      </fieldset>
+    </div>
+
+    <!-- Tantalus -->
+
+    <div id="tantalus-dialog" class="dialog" title="Tantalus">
+      <select name="nourishment" id="tantalus-menu" readonly>
+        <option selected disabled readonly>Select a food or drink:</option>
+        <option disabled readonly>Apple</option>
+        <option disabled readonly>Water</option>
+      </select>
+    </div>
+
+    <!-- Prometheus -->
+
+    <div id="prometheus-dialog" class="dialog" title="Prometheus">
+      <div class="instruction">
+        Just accept it.
+      </div>
+      <fieldset>
+        <legend>Liver remaining</legend>
+        <div id="liver-progress"></div>
+      </fieldset>
+      </div>
+    </div>
+
+    <div id="peck-dialog" class="dialog" title="Alert: Eagle">
+      <div class="instruction">
+        You will lose a tenth of your liver in <span id="peck-time">n</span> second<span id="prometheus-s">s</span>.
+      </div>
+    </div>
+
+    <!-- Zeno -->
+
+    <div id="zeno-dialog" class="dialog" title="Zeno">
+      <div class="instruction">
+        <span id="zeno-step-text">
+          <h4 id="zeno-numbered-step">Step <span id="zeno-step">1</span> of 2.</h4>
+          <h4 id="zeno-sigma-step">Step <span id="zeno-sigma-expression"></span> of 2.</h4>
+          <h4 id="zeno-text-step"></h4>
+          <p>
+            Take the next step.
+          </p>
+        </span>
+        <span id="zeno-welcome-text">
+          <h3>Welcome to the Zeno Wizard</h3>
+          <p>
+            This wizard will help you take the steps necessary to reach your destination.
+          </p>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="app-background">
+  </div>
+
+  <div id="orientation-message">
+    <br /><br />
+    Please play this game in portrait mode.
+  </div>
+
+  <!-- Stat tracking -->
+
+  <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-90628419-1', 'auto');
+  ga('send', 'pageview');
+</script>
+</body>
+
+</html>
